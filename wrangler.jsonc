@@ -1,0 +1,27 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "streamingservicev2",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-03-03",
+    "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "streaming_service_v2",
+          "database_id": "62282586-1c97-4fb3-9c6d-03920f39dbef"
+        }
+    ],
+    "secrets_store_secrets": [
+        {
+            "store_id": "a546e01d8e4c4a3f8e6607cddbd86f5b",
+            "binding": "SECRET",
+            "secret_name": "DB_API_KEY"
+        }
+    ],
+	"observability": {
+		"enabled": true
+	}
+}
